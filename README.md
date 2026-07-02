@@ -23,10 +23,13 @@ ConfTriage is a confidence-calibrated clinical triage framework for pulmonary no
 
 ## Framework and Results
 
-<img width="995" height="212" alt="image" src="https://github.com/user-attachments/assets/26e93724-bc30-4fa1-b27b-33edbdd5ace2" />
+<img width="1066" height="507" alt="conftriage" src="https://github.com/user-attachments/assets/d492de56-ca87-4a4d-88b7-66c0f88e6185" />
 
-**Figure 1.** Overview of the ConfTriage framework. Structured radiological attributes are transformed into a deterministic natural-language description, analyzed by a generalist LLM, calibrated into a probabilistic prediction, and selectively referred to a specialist DL model when confidence is insufficient.
 
+**Figure 1.**  The ConfTriage triage pipeline and its operating behavior. (a) Pipeline of the confidence-aware triage system integrating
+a generalist LLM with a specialist DL classifier. (b) Reliability diagram showing that uncalibrated confidences are overconfident,
+whereas Platt scaling reduces the expected calibration error (ECE) from 0.085 to 0.042. (c) At the operating threshold τ = 0.28,
+the LLM resolves 76.5% of cases, while 23.5% are deferred to the specialist. Lowering τ increases LLM coverage.
 
 <img width="472" height="263" alt="image" src="https://github.com/user-attachments/assets/f246f51e-5745-439a-99b5-e1c7acb79805" />
 
