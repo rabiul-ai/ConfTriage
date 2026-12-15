@@ -9,7 +9,7 @@ ConfTriage is a confidence-calibrated clinical triage framework for pulmonary no
 
 ## Highlights
 
-* 🚀 **Efficient Triage** – 76.5% of cases were resolved by the LLM alone, requiring no image-based model inference.
+* 🚀 **Efficient Triage** – 88.6% of cases were resolved by the LLM alone, requiring no image-based model inference.
 
 * 📖 **Language-Driven Diagnosis** – Natural-language descriptions consistently provided the strongest diagnostic signal across all evaluated input types.
 
@@ -23,21 +23,24 @@ ConfTriage is a confidence-calibrated clinical triage framework for pulmonary no
 
 ## Framework and Results
 
-<img width="1066" height="507" alt="conftriage" src="https://github.com/user-attachments/assets/d492de56-ca87-4a4d-88b7-66c0f88e6185" />
-
+<img width="1032" height="483" alt="main figure conft" src="https://github.com/user-attachments/assets/920a5d4f-915b-4434-be76-a61d59d78cc1" />
 
 **Figure 1.**  The ConfTriage triage pipeline and its operating behavior. (a) Pipeline of the confidence-aware triage system integrating
-a generalist LLM with a specialist DL classifier. (b) Reliability diagram showing that uncalibrated confidences are overconfident,
-whereas Platt scaling reduces the expected calibration error (ECE) from 0.085 to 0.042. (c) At the operating threshold τ = 0.28,
-the LLM resolves 76.5% of cases, while 23.5% are deferred to the specialist. Lowering τ increases LLM coverage.
+a generalist LLM with a specialist DL classifier. (b) Reliability diagram showing that uncalibrated confidences are underconfident,
+whereas Platt scaling reduces the expected calibration error (ECE) from 0.085 to 0.049. (c) At the operating threshold τ = 0.14,
+the LLM resolves 88.6% of cases, while 11.4% are deferred to the specialist. Lowering τ increases LLM coverage.
 
-<img width="472" height="263" alt="image" src="https://github.com/user-attachments/assets/f246f51e-5745-439a-99b5-e1c7acb79805" />
+---
 
-**Figure 2.** Selection of the operating threshold (τ = 0.28), balancing predictive performance and LLM decision coverage.
+
+<img width="601" height="332" alt="Preprocessing conf" src="https://github.com/user-attachments/assets/29f0a157-431a-431a-8869-30fa85f19384" />
+
+**Figure 2.** (a) CT preprocessing for generating nine 2D views from each 3D nodule. (b) Structured nodule description generation from radiological attributes, nodule diameter, and anatomical location.
+
+---
 
 
 <img width="554" height="266" alt="image" src="https://github.com/user-attachments/assets/822e25d9-f0a3-47d9-aaaa-6fd892b39664" />
-
 
 **Figure 3.** Gemini-3.1 Flash-Lite achieved the highest AUC among all LLMs across all seven input regimes. The text-only regime yielded the best performance, and language\textendash inclusive regimes consistently outperformed the remaining regimes.
 
@@ -76,10 +79,10 @@ The best language-only LLM configuration approaches specialist deep-learning per
 
 At the selected operating threshold:
 
-* 76.5% of cases were resolved directly by the LLM.
-* Only 23.5% of uncertain cases required specialist DL analysis.
-* Overall F1 score reached **88.22%**.
-* Overall AUC reached **92.03%**.
+* 88.6% of cases were resolved directly by the LLM.
+* Only 11.4% of uncertain cases required specialist DL analysis.
+* Overall F1 score reached **86.0%**.
+* Overall AUC reached **0.90**.
 
 This demonstrates that selective referral effectively combines the strengths of generalist and specialist AI systems.
 
